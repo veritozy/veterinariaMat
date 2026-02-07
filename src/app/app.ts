@@ -5,7 +5,7 @@ import { HomePage } from "./features/home-page/home-page";
 
 @Component({
   selector: 'app-root',
-  imports: [NavBar, HomePage],
+  imports: [NavBar, HomePage, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
