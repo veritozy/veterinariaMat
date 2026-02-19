@@ -14,24 +14,22 @@ export class FormularioCuenta {
   noCoinciden=false;
 
   reglaEmail = '^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$';
-  reglaPassword = '^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$';
+  //reglaPassword = '^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$';
 
   formCuenta= this.fb.group(
     {
       email: ['',[Validators.required, Validators.pattern(this.reglaEmail)]],
-      password: ['',[Validators.required, Validators.pattern(this.reglaPassword)]],
-      repeatPassword:['', [Validators.required]]
-    },
-    {validators: this.validarClaves},
+      comentario:['', [Validators.required]]
+    }
   );
 
-  //Método para la validación
+  /*Método para la validación
   validarClaves(control:AbstractControl): ValidationErrors | null{
     const clave1 = control.get('password')?.value;
     const clave2 = control.get('repeatPassword')?.value;
 
     return clave1===clave2 ? null : {noCoinciden:true};
-  }
+  }*/
 
   //Método para mostrar los errores personalizados
   mostrarError(campo:string, tipoError:string):boolean{
@@ -42,8 +40,33 @@ export class FormularioCuenta {
       }
       return false;
   }
+
+
 registrar(){
-  console.log(`La cuenta creada es ${this.formCuenta}.value`);
-  alert('Registro exitoso');
+  if(this.formCuenta.valid){
+    //URLSearchParams crea un objeto especial que formatea los datos del formulario como un url (email%juanito@gmail.com....)
+    const contenido = new URLSearchParams();
+    contenido.set('form-name', 'contacto');
+    contenido.set('email', this.formCuenta.value.email ?? '');
+    contenido.set('comentario', this.formCuenta.value.comentario ?? '');
+
+    //Promesa: Función especial de JS que se usa para hacer peticiones http a través de la red
+    fetch('/',{
+      method:'POST',
+      //Indicar que los datos que se van a enviar están codificados como una URL no como un JSON
+      headers:{'Content-Type': "application/x-www-form-urlencoded"},
+      //Convertir todo el ovjeto a una cadena de texto lista para enviarse
+      body: contenido.toString()
+    })
+      //Si la promesa se cumple
+      .then(()=>{
+        alert("Enviado con éxito");
+        this.formCuenta.reset();
+      })
+      //Si la promesa no se cumple
+      .catch((error)=>
+        console.log("No se pueden enviar los datos", error));
+    }
+  }
 }
-}
+
