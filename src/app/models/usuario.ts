@@ -3,5 +3,6 @@ export interface Usuario{
     name:string;
     email:string;
     phone:string;
-    webSite?:string;
+    password:string;
+    rol: 'ADMIN'| 'EMPLEADO';
 }
