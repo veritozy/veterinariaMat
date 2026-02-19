@@ -62,6 +62,7 @@ registrar(){
       .then(()=>{
         alert("Enviado con éxito");
         this.formCuenta.reset();
+        console.log(`Datos enviados: ${contenido}`);
       })
       //Si la promesa no se cumple
       .catch((error)=>
