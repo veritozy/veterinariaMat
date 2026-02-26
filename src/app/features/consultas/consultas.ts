@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { Mascota } from '../../models/mascota';
 import { DetalleConsultas } from "../../shared/detalle-consultas/detalle-consultas";
 import { HeroHome } from '../../shared/hero-home/hero-home';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-consultas',
-  imports: [DetalleConsultas, HeroHome],
+  imports: [DetalleConsultas, HeroHome, RouterLink],
   templateUrl: './consultas.html',
   styleUrl: './consultas.css',
 })

@@ -10,48 +10,32 @@ export class UsuarioServicio {
 
   private http = inject(HttpClient);
 
-  private API_URL = 'https://web-ii-45434-default-rtdb.firebaseio.com';
+  private API_URL = 'http://localhost:8080/usuarios';
 
-  /*Método GET
+  //Método GET
   getUsuarios():Observable<Usuario[]>{
     return this.http.get<Usuario[]>(this.API_URL);
-  }*/
-
-  //Método Get
-getUsuarios():Observable<Usuario[]>{
-  return this.http.get<{[key:string]:Usuario}>(`${this.API_URL}/usuarios.json`).pipe(
-    map(respuesta =>{
-      if(!respuesta){
-        return [];
-      }
-      return Object.keys(respuesta).map(id=>{
-        const usuarioConId={ ...respuesta[id], id:id};
-        return usuarioConId;
-      });
-    })
-  )
-}
-
+  }
 
 
   //Método Post
   postUsuario(usuario:Usuario):Observable<Usuario>{
-    return this.http.post<Usuario>(`${this.API_URL}/usuarios.json`, usuario);
+    return this.http.post<Usuario>(`${this.API_URL}/registrarUsuario`, usuario);
   }
 
   //Método buscarPorId
-  getUsuarioById(id:string):Observable<Usuario>{
-   return this.http.get<Usuario>(`${this.API_URL}/usuarios/${id}.json`);
+  getUsuarioById(id:number):Observable<Usuario>{
+   return this.http.get<Usuario>(`${this.API_URL}/${id}`);
   }
 
   //Método put
-  putUsuario(id:string, usuario:Usuario):Observable<Usuario>{
-    return this.http.put<Usuario>(`${this.API_URL}/usuarios/${id}.json`, usuario);
+  putUsuario(id:number, usuario:Usuario):Observable<Usuario>{
+    return this.http.put<Usuario>(`${this.API_URL}/${id}`, usuario);
   }
 
   //Método delete
-  deleteUsuario(id:string):Observable<void>{
-    return this.http.delete<void>(`${this.API_URL}/usuarios/${id}.json`);
+  deleteUsuario(id:number):Observable<void>{
+    return this.http.delete<void>(`${this.API_URL}/${id}`);
   }
 
 }

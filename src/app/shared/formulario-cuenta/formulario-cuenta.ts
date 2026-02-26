@@ -51,7 +51,7 @@ registrar(){
     contenido.set('comentario', this.formCuenta.value.comentario ?? '');
 
     //Promesa: Función especial de JS que se usa para hacer peticiones http a través de la red
-    fetch('/',{
+    fetch ('/',{
       method:'POST',
       //Indicar que los datos que se van a enviar están codificados como una URL no como un JSON
       headers:{'Content-Type': "application/x-www-form-urlencoded"},

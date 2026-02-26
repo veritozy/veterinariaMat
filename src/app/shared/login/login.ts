@@ -18,16 +18,15 @@ export class Login {
 
   private router = inject(Router);
 
-  iniciarSesion(){
-    this.servicioAuth.login(this.email, this.password).subscribe(success=>{
-      if(success){
-          alert('Bienvenidos al sistema');
-          this.router.navigate(['/usuarios']);
-      }else{
-        alert('Error: usuario no autenticado');
-      }
-    });
-  }
+  iniciarSesion() {
+  this.servicioAuth.login(this.email, this.password).subscribe({
+    next: () => {
+      alert('✅ ¡Bienvenido!');
+      this.router.navigate(['/usuarios']);
+    },
+    error: () => alert('❌ Error: Usuario o contraseña incorrectos')
+  });
+}
 
   cerrarSesion(){
     this.servicioAuth.logout();

@@ -1,6 +1,9 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { UsuarioServicio } from './usuario-servicio';
-import { Observable, map } from 'rxjs';
+import { Observable, catchError, map, tap } from 'rxjs';
+import { CanMatch, UrlSegment,Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+
 
 @Injectable({
   providedIn: 'root',
@@ -8,6 +11,7 @@ import { Observable, map } from 'rxjs';
 export class AuthService {
 
 private servicioUsuario = inject(UsuarioServicio);
+private http = inject(HttpClient);
 
 //localStorage
 sesionIniciada = signal<boolean>(localStorage.getItem('sesion')==='true');
@@ -15,32 +19,29 @@ sesionIniciada = signal<boolean>(localStorage.getItem('sesion')==='true');
 //Accedemos al rol del usuario
 rolActual = signal<string | null>(localStorage.getItem('rol'));
 
-login(email:string, password:string): Observable<boolean>{
-   return this.servicioUsuario.getUsuarios().pipe(
-    map(usuarios =>{
-      const usuarioCoincide = usuarios.find(u=> u.email === email && u.password === password);
-      if(usuarioCoincide){
-        localStorage.setItem('sesion', 'true');
-        //guardar estos datos convirtiendo el objeto json a texto
-        localStorage.setItem('user', JSON.stringify(usuarioCoincide));
+private API_URL = 'http://localhost:8080/login';
 
-        //guardar el rol
-        localStorage.setItem('rol', usuarioCoincide.rol);
-        this.rolActual.set(usuarioCoincide.rol);
 
+login(email: string, password: string): Observable<any> {
+  return this.http.post<any>(this.API_URL, { email, password }).pipe(
+    tap(res => {
+      // Usamos 'tap' para guardar datos sin ensuciar el flujo del Observable
+      if (res && res.token) {
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('rol', res.rol);
+        this.rolActual.set(res.rol);
         this.sesionIniciada.set(true);
-        return true;
       }
-      return false;
     })
-   );
-  }
+  );
+}
   
   logout(){
     localStorage.removeItem('sesion');
     localStorage.removeItem('user');
     this.sesionIniciada.set(false);
     localStorage.removeItem('rol');
+    localStorage.removeItem('token');
     this.rolActual.set(null);
   }
 
